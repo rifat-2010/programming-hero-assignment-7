@@ -4,6 +4,7 @@ import Fotter from './components/Fotter/Fotter'
 import MainSection from './components/MainSection/MainSection'
 import Navber from './components/Navber/Navber'
 import bgImg from './components/vector1.png'
+  import { ToastContainer} from 'react-toastify';
 
 // Create the promise OUTSIDE the component to prevent re-creation on re-renders
 const fetchPromise = fetch("/data.json").then(res => res.json());
@@ -28,6 +29,7 @@ function App() {
       <MainSection handleCardClick={handleCardClick} handleResolvedCount={handleResolvedCount} fetchPromise={fetchPromise}></MainSection>
     </Suspense>
     <Fotter></Fotter>
+    <ToastContainer />
     </>
   )
 }

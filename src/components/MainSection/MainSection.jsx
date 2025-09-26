@@ -1,34 +1,30 @@
 import { use, useState } from "react";
-import Alert from './Alert';
-
-
-
+import { toast } from "react-toastify";
 
 const MainSection = ({ fetchPromise, handleResolvedCount }) => {
   const initialData = use(fetchPromise);
   const [data, setData] = useState(initialData);
   const [resolvedData, setResolvedData] = useState([]); // right side
+  const [completedData, setCompletedData] = useState([]);
 
-   // 👇 এটি যোগ করুন
-  const [showAlert, setShowAlert] = useState(false);
-    const [alertMessage, setAlertMessage] = useState('In Progress!');
+  const handleCompleteTask = (code) => {
+    toast('Completed');
+    const selected = resolvedData.find((cart) => cart.code === code);
+    if (!selected) return;
+
+    // resolvedData side থেকে remove করা
+    setResolvedData(resolvedData.filter((cart) => cart.code !== code));
+
+    // completedData side এ add করা
+    setCompletedData((prev) => [...prev, selected]);
+  };
 
   const handleRemoveCart = (code) => {
-    
-
-    
-    // Alert show করার লজিক
-    setAlertMessage("In Progress!"); 
-    
-    // Alert show করার লজিক
-    setShowAlert(true);
-    setTimeout(() => setShowAlert(false), 3000);
+    // Alert show
+   toast("In Progress");
 
     const selected = data.find((cart) => cart.code === code);
     if (!selected) return;
-
-
-  
 
     // left side থেকে remove করা
     setData(data.filter((cart) => cart.code !== code));
@@ -69,6 +65,7 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
                     )
                   )}
                 </div>
+                <p className="text-[#627382]">{item.description}</p>
                 <div className="flex justify-between w-full">
                   <div className="flex gap-5">
                     {/* cart's code */}
@@ -107,37 +104,69 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
         {/* Right side content*/}
         <div
           onClick={handleResolvedCount}
-          className="w-3/12 mx-7 p-3 rounded-md shadow bg-white"
+          className="w-3/12 mx-7 p-3 rounded-md shadow bg-white mb-5"
         >
-          
           <div className="flex flex-col gap-3">
-            {resolvedData.map((task) => (
-              <div
-                key={task.code}
-                className="flex flex-col gap-1 p-3 rounded-md shadow bg-white "
-              >
-                <h1 className="font-medium text-[20px] text-center">
-                  {task.title}
-                </h1>
-                <button className="btn w-full bg-green-500 text-white">
-                  Complete
-                </button>
+            {resolvedData.length === 0 ? (
+              <div className="p-15 flex justify-center items-center rounded-md shadow bg-white">
+                <p className="text-[#627382] text-center font-bold">
+                  Select a ticket to add to Task Status!!!
+                </p>
               </div>
-            ))}
+            ) : (
+              resolvedData.map((task) => (
+                <div
+                  key={task.code}
+                  className="flex flex-col gap-1 p-3 rounded-md shadow bg-white "
+                >
+                  <h1 className="font-medium text-[20px] text-center">
+                    {task.title}
+                  </h1>
+                  <button
+                    onClick={() => handleCompleteTask(task.code)}
+                    className="btn w-full bg-green-500 text-white"
+                  >
+                    Complete
+                  </button>
+                </div>
+              ))
+            )}
           </div>
-          <h2 className="font-bold text-[24px] text-center mb-3">
+
+          <h2 className="font-bold text-[24px] text-center mt-10 p-3 rounded-md shadow bg-white">
             Resolved Task
           </h2>
+          <hr />
+
+          <div className="flex flex-col gap-3 mt-3">
+            {completedData.length === 0 ? (
+              <div className="p-15 flex justify-center items-center rounded-md shadow bg-white">
+                <p className="text-[#627382] text-center font-bold">
+                  No resolved tasks yet!!!
+                </p>
+              </div>
+            ) : (
+              completedData.map((task) => (
+                <div
+                  key={task.code}
+                  className="flex flex-col gap-1 p-3 rounded-md shadow bg-white "
+                >
+                  <h1 className="font-medium text-[20px] text-center">
+                    {task.title}
+                  </h1>
+                  <p className="text-center text-green-500 font-bold">
+                    Completed
+                  </p>
+                </div>
+              ))
+            )}
+          </div>
+
+          
         </div>
       </div>
-        <Alert 
-      showAlert={showAlert} 
-      setShowAlert={setShowAlert} 
-      // 👇 prop হিসেবে মেসেজ পাঠানো হলো
-      message={alertMessage} 
-    />
-  </div>
-   
+ 
+    </div>
   );
 };
 // -------
