@@ -109,9 +109,7 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
           onClick={handleResolvedCount}
           className="w-3/12 mx-7 p-3 rounded-md shadow bg-white"
         >
-          <h2 className="font-bold text-[24px] text-center mb-3">
-            Resolved Task
-          </h2>
+          
           <div className="flex flex-col gap-3">
             {resolvedData.map((task) => (
               <div
@@ -127,6 +125,9 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
               </div>
             ))}
           </div>
+          <h2 className="font-bold text-[24px] text-center mb-3">
+            Resolved Task
+          </h2>
         </div>
       </div>
         <Alert 
