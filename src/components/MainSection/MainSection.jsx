@@ -12,12 +12,15 @@ const MainSection = ({
   const [completedData, setCompletedData] = useState([]);
 
   const handleCompleteTask = (code) => {
-    toast("Completed");
+    toast('Completed');
+    handleResolvedCount();
     const selected = resolvedData.find((cart) => cart.code === code);
     if (!selected) return;
- // resolvedData side for remove
+
+    // resolvedData side থেকে remove করা
     setResolvedData(resolvedData.filter((cart) => cart.code !== code));
-   // completedData side for add
+
+    // completedData side এ add করা
     setCompletedData((prev) => [...prev, selected]);
   };
   // ---------------------------------------------------------------------------------
@@ -106,10 +109,7 @@ const MainSection = ({
         </div>
 
         {/* Right side content*/}
-        <div
-          onClick={handleResolvedCount}
-          className="w-3/12 mx-7 p-3 rounded-md shadow bg-white mb-5"
-        >
+        <div className="w-3/12 mx-7 p-3 rounded-md shadow bg-white mb-5">
           <div className="flex flex-col gap-3">
             {resolvedData.length === 0 ? (
               <div className="p-15 flex justify-center items-center rounded-md shadow bg-white">
