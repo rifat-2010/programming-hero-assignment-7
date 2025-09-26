@@ -8,7 +8,7 @@ const MainSection = ({
 }) => {
   const initialData = use(fetchPromise);
   const [data, setData] = useState(initialData);
-  const [resolvedData, setResolvedData] = useState([]); // right side
+  const [resolvedData, setResolvedData] = useState([]); //for right side
   const [completedData, setCompletedData] = useState([]);
 
   const handleCompleteTask = (code) => {
@@ -17,10 +17,10 @@ const MainSection = ({
     const selected = resolvedData.find((cart) => cart.code === code);
     if (!selected) return;
 
-    // resolvedData side থেকে remove করা
+    // resolvedData side for remove
     setResolvedData(resolvedData.filter((cart) => cart.code !== code));
 
-    // completedData side এ add করা
+    // completedData side for add
     setCompletedData((prev) => [...prev, selected]);
   };
   // ---------------------------------------------------------------------------------
