@@ -5,13 +5,13 @@ const BoxComponent = ({ bgImg, inProgressCount, ResolvedCount }) => {
     <div className="relative flex flex-col md:flex-row gap-[24px]">
       {/* 1st functionality box */}
       <div className="rounded-lg w-full md:w-[708px] h-[250px] relative overflow-hidden bg-gradient-to-tr from-[rgb(99,46,227)] to-[rgb(159,98,242)]">
-        {/* Left image - normal */}
+        {/* Left image */}
         <div
           className="absolute top-0 left-0 w-1/2 h-full bg-no-repeat bg-contain pointer-events-none bg-left scale-x-100"
           style={{ backgroundImage: `url(${bgImg})` }}
         ></div>
 
-        {/* Right image - flipped */}
+        {/* Right image*/}
         <div
           className="absolute top-0 right-0 w-1/2 h-full bg-no-repeat bg-contain pointer-events-none bg-right scale-x-[-1]"
           style={{ backgroundImage: `url(${bgImg})` }}
@@ -26,13 +26,13 @@ const BoxComponent = ({ bgImg, inProgressCount, ResolvedCount }) => {
       {/* ---------------------------------******------------------------------------ */}
       {/* 2nd functionality box */}
       <div className="rounded-lg w-full md:w-[708px] h-[250px] relative overflow-hidden bg-gradient-to-r from-[rgb(84,207,104)] to-[rgb(0,130,122)]">
-        {/* Left image - normal */}
+        {/* Left image */}
         <div
           className="absolute top-0 left-0 w-1/2 h-full bg-no-repeat bg-contain pointer-events-none bg-left scale-x-100"
           style={{ backgroundImage: `url(${bgImg})` }}
         ></div>
 
-        {/* Right image - flipped */}
+        {/* Right image */}
         <div
           className="absolute top-0 right-0 w-1/2 h-full bg-no-repeat bg-contain pointer-events-none bg-right scale-x-[-1]"
           style={{ backgroundImage: `url(${bgImg})` }}

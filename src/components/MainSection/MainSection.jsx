@@ -1,35 +1,36 @@
 import { use, useState } from "react";
 import { toast } from "react-toastify";
 
-const MainSection = ({ fetchPromise, handleResolvedCount }) => {
+const MainSection = ({
+  fetchPromise,
+  handleResolvedCount,
+  setInProgressCount,
+}) => {
   const initialData = use(fetchPromise);
   const [data, setData] = useState(initialData);
   const [resolvedData, setResolvedData] = useState([]); // right side
   const [completedData, setCompletedData] = useState([]);
 
   const handleCompleteTask = (code) => {
-    toast('Completed');
+    toast("Completed");
     const selected = resolvedData.find((cart) => cart.code === code);
     if (!selected) return;
-
-    // resolvedData side থেকে remove করা
+ // resolvedData side for remove
     setResolvedData(resolvedData.filter((cart) => cart.code !== code));
-
-    // completedData side এ add করা
+   // completedData side for add
     setCompletedData((prev) => [...prev, selected]);
   };
-
+  // ---------------------------------------------------------------------------------
   const handleRemoveCart = (code) => {
+    setInProgressCount((prevCount) => prevCount + 1);
     // Alert show
-   toast("In Progress");
+    toast("In Progress");
 
     const selected = data.find((cart) => cart.code === code);
     if (!selected) return;
-
-    // left side থেকে remove করা
+    // left side for remove
     setData(data.filter((cart) => cart.code !== code));
-
-    // right side এ add করা
+   // right side for add
     setResolvedData((prev) => [...prev, selected]);
   };
 
@@ -51,7 +52,9 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
             >
               <div className="h-auto md:h-full flex flex-col justify-center items-start gap-5 md:gap-[10px] p-4 rounded-[4px] shadow-lg bg-white">
                 <div className="flex justify-between w-full">
+                  {/* cart's title */}
                   <h4 className="font-medium text-[18px]">{item.title}</h4>
+                  {/* cart's button */}
                   {item.button === "Open" ? (
                     <button className="w-22 h-8 flex justify-center items-center gap-[10px] rounded-full bg-[#B9F8CF]">
                       <i className="fa-solid fa-circle text-green-500"></i> Open
@@ -65,6 +68,7 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
                     )
                   )}
                 </div>
+                {/* cart's description */}
                 <p className="text-[#627382]">{item.description}</p>
                 <div className="flex justify-between w-full">
                   <div className="flex gap-5">
@@ -161,11 +165,8 @@ const MainSection = ({ fetchPromise, handleResolvedCount }) => {
               ))
             )}
           </div>
-
-          
         </div>
       </div>
- 
     </div>
   );
 };

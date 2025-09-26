@@ -13,9 +13,7 @@ function App() {
   const [inProgressCount, setInProgressCount] = useState(0);
   const [ResolvedCount, setResolvedCount] = useState(0);
 
-  const handleCardClick = () => {
-    setInProgressCount(prevCount => prevCount + 1);
-  };
+ 
   const handleResolvedCount = () => {
     setResolvedCount(prevCount => prevCount + 1);
     setInProgressCount(prevCount => prevCount - 1);
@@ -26,7 +24,7 @@ function App() {
     <Navber></Navber>
     <BoxComponent bgImg={bgImg} inProgressCount={inProgressCount} ResolvedCount={ResolvedCount}></BoxComponent>
     <Suspense fallback={<div><span className="loading loading-spinner loading-xl"></span></div>}>
-      <MainSection handleCardClick={handleCardClick} handleResolvedCount={handleResolvedCount} fetchPromise={fetchPromise}></MainSection>
+      <MainSection setInProgressCount={setInProgressCount}  handleResolvedCount={handleResolvedCount} fetchPromise={fetchPromise}></MainSection>
     </Suspense>
     <Fotter></Fotter>
     <ToastContainer />
