@@ -6,7 +6,7 @@ import Navber from './components/Navber/Navber'
 import bgImg from './components/vector1.png'
   import { ToastContainer} from 'react-toastify';
 
-// Create the promise OUTSIDE the component to prevent re-creation on re-renders. 
+// Create the promise OUTSIDE the component to prevent re-creation on re-renders..
 const fetchPromise = fetch("/data.json").then(res => res.json());
 
 function App() {
